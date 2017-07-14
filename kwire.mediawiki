@@ -2,3 +2,20 @@ KWire is my implementation of a logic simulator. It is pretty abstract, in that 
 
 I suppose you could use this to implement a logic design in hardware, but that's not what it is for. It aims to be a freeware replacement for logic programs in Labview.
 
+== Design ==
+
+=== Editor ===
+As I learned from my programming mentor, it is important to have a good editor for your problem data early in the process, perhaps even before any of the program is written. The editor should work as close to the problem domain as possible. When I learned this principle, it was for writing a level editor for a game, before the game was written. For this problem, the editor will be Kicad EEschema, at least to begin with.
+
+EEschema is able to do nested (I hate spelling hierarchical) sheets. We will use this to our advantage in order to build larger modules out of smaller ones. One thing that is necessary in order to support this is that we must be able to include the same subsheet several times. EEschema supports this, but it is somewhat clunky. The key is to re-annotate the sheets -- this way the same part in different instances will get different references.
+
+=== Parser ===
+Since we are going to use EEschema, we need to be able to parse its output. The net file by itself contains enough information to simulate the circuit, but not enough to draw it. The schematic file contains enough information to re-derive the net file, so strictly speaking the net might not be necessary. The nice thing about the net is that it rips across subsheet boundaries. The entire schematic tree is expressed in a sensible way in one net file.
+
+We will use antlr4 to build the parser. I have already created a grammar which I have successfully used to parse net files. We should create one for schematic files as well, so that we can draw the circuit.
+
+=== Circuit simulation ===
+Once the circuit is in memory, we will simulate it thusly: The simulation consists of components, which create and consume events, and nets, which transport them. Events in this context will be signal transitions. When a component is supposed to have its output change, it creates an event on the net which the output is tied to. There must be one and only one output tied to each net, but there can be any number of inputs on the net. 
+
+The system maintains a dynamic list of events, sorted in order of the time that they happen. Once an event has been processed, it is removed from the list. A component can create an event which will be put on the list, and will happen some time in the future. Lets look at an example: We have a switch tied to the input of an inverter, which is tied to an indicator. Flipping the switch creates an event. This event is put on the list, probably with its timestamp equal to the current timestamp, since there is no propagation delay in the switch. The event therefore is processed immediately. Since it is tied to an inverter input, the inverter handler code is called. This code creates an event on its output, saying that at some time (equal to the propagation time of the gate) in the future, the output net will have the calculated value. This event is then put in the event list. Once all other events which occur before this one are processed, then this event is fired, which causes the light handler code to be called. This code, rather than creating another event, indicates the value, perhaps by writing the timestamp and value to a file, or perhaps by a graphical method.
+
