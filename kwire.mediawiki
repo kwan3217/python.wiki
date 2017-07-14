@@ -1,0 +1,4 @@
+KWire is my implementation of a logic simulator. It is pretty abstract, in that it models gates, rather than transistors. It doesn't care about such things as power and ground.
+
+I suppose you could use this to implement a logic design in hardware, but that's not what it is for. It aims to be a freeware replacement for logic programs in Labview.
+
