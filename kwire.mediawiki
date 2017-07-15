@@ -5,7 +5,11 @@ I suppose you could use this to implement a logic design in hardware, but that's
 == Design ==
 
 === Editor ===
-As I learned from my programming mentor, it is important to have a good editor for your problem data early in the process, perhaps even before any of the program is written. The editor should work as close to the problem domain as possible. When I learned this principle, it was for writing a level editor for a game, before the game was written. For this problem, the editor will be Kicad EEschema, at least to begin with.
+As I learned from my programming mentor, it is important to have a good editor for your problem data early in the process, perhaps even before any of the program is written. The editor should work as close to the problem domain as possible. When I learned this principle, it was for writing a level editor for a game, before the game was written.
+
+However, writing an editor requires effort which could be spent on solving the problem. In this case, the Unix philosophy suggests using an existing tool as an editor, at least at first. Then, you use the effort you would have used on the editor to parse the file structure of the adopted editor :) .
+
+For this problem, the editor will be Kicad EEschema. 
 
 EEschema is able to do nested (I hate spelling hierarchical) sheets. We will use this to our advantage in order to build larger modules out of smaller ones. One thing that is necessary in order to support this is that we must be able to include the same subsheet several times. EEschema supports this, but it is somewhat clunky. The key is to re-annotate the sheets -- this way the same part in different instances will get different references.
 
