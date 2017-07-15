@@ -19,3 +19,25 @@ Once the circuit is in memory, we will simulate it thusly: The simulation consis
 
 The system maintains a dynamic list of events, sorted in order of the time that they happen. Once an event has been processed, it is removed from the list. A component can create an event which will be put on the list, and will happen some time in the future. Lets look at an example: We have a switch tied to the input of an inverter, which is tied to an indicator. Flipping the switch creates an event. This event is put on the list, probably with its timestamp equal to the current timestamp, since there is no propagation delay in the switch. The event therefore is processed immediately. Since it is tied to an inverter input, the inverter handler code is called. This code creates an event on its output, saying that at some time (equal to the propagation time of the gate) in the future, the output net will have the calculated value. This event is then put in the event list. Once all other events which occur before this one are processed, then this event is fired, which causes the light handler code to be called. This code, rather than creating another event, indicates the value, perhaps by writing the timestamp and value to a file, or perhaps by a graphical method.
 
+=== Display ===
+Each time an event happens, we notify one or more display objects. These do the work of showing what is going on. We might have:
+
+==== Text Display ====
+This just shows a line-by-line reporting of events -- what time the event happens, and what net it affects.
+
+==== Graphical Display ====
+The program may have multiple graphical displays. As far as code goes, there isn't a lot of difference between a front and back panel, so we will probably use object-orientation.
+
+===== Back Panel Display =====
+This is roughly equivalent to the wiring diagram in LabView. It will have wires and components. It is likely to be drawn based on the Kicad schematic which was used to design the circuit under simulation.
+
+The program will have multiple windows of back panel display, one for each schematic sheet in the design. They don't all have to be visible at the same time. If there are multiple instances of a block, each can have its own independent display.
+
+===== Front Panel Display =====
+This is roughly equivalent to a LabView front panel. It will have buttons and switches as input, and lights and numerical displays as output.
+
+There may be multiple windows, but the windows don't have to match up to any particular schematic. In particular, there is likely to only be one window for the whole circuit.
+
+In the spirit of not writing our own editors, consider using Pcbnew as the layout tool for front panels.
+
+
