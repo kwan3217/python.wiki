@@ -1,0 +1,10 @@
+== Netlist ==
+The netlist parser is used to read an EEschema netlist and return a data structure which represents the working part of the logic circuit. Everything necessary to simulate the circuit (but maybe not to display it) is present in the netlist.
+
+We use antlr4 to generate the parser. We run it in "Visitor" mode. This generates a bunch of code which drives a NetlistTree class. This class has a bunch of methods which are called whenever a particular nonterminal is encountered in the tree.
+
+In our case, the visitor is used to reshape the abstract syntax tree into something more useful for simulation. The result of the parse is a dictionary containing:
+
+* ''components'': A list of components. Each component has a reference and a libsource which is used to find the Python code which will simulate the components. Also there is a dictionary of lists of nets. Each output has one key in the dictionary, and the values are a list of index numbers to the nets which this output is connected to.
+
+* ''nets'': A list of nets. Each net has a list of components and pins which are inputs which are connected to this net.
