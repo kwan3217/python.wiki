@@ -17,6 +17,7 @@ EEschema is able to do nested (I hate spelling hierarchical) sheets. We will use
 Since we are going to use EEschema, we need to be able to parse its output. The net file by itself contains enough information to simulate the circuit, but not enough to draw it. The schematic file contains enough information to re-derive the net file, so strictly speaking the net might not be necessary. The nice thing about the net is that it rips across subsheet boundaries. The entire schematic tree is expressed in a sensible way in one net file.
 
 We will use antlr4 to build the parser. I have already created a grammar which I have successfully used to parse net files. We should create one for schematic files as well, so that we can draw the circuit.
+*[[KWire Parser]]
 
 === Circuit simulation ===
 Once the circuit is in memory, we will simulate it thusly: The simulation consists of components, which create and consume events, and nets, which transport them. Events in this context will be signal transitions. When a component is supposed to have its output change, it creates an event on the net which the output is tied to. There must be one and only one output tied to each net, but there can be any number of inputs on the net. 
